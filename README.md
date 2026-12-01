@@ -28,7 +28,12 @@ mutations, refunds, order edits, customer notifications or arbitrary GraphQL.
 4. Attach provider `shopify` with secret key `secret_accessToken` through OrgSDK.
    Keep token issuance/renewal outside this plugin and replace expired credentials
    through OrgSDK's normal credential settings. Never put secrets in configuration.
-5. Call `testConnection({})`; it verifies the returned canonical shop domain.
+5. In an OrgSDK action, run the connection check. Compare the returned domain with your store.
+
+   ```ts
+   // Check which shop this project is connected to.
+   return await shopify.testConnection({});
+   ```
 
 Shopify's client-credentials grant is for an installed app on stores owned by your
 organization and currently issues tokens with an expiry (24 hours). Other merchant
@@ -125,10 +130,15 @@ changes remain human decisions; these tools do not perform those writes.
 Run inside this independent repository:
 
 ```sh
+# Install the versions this plugin was tested with.
 bun install --frozen-lockfile
+
+# Check the code and run the tests.
 bun run check
 bun run typecheck
 bun run test
+
+# Check and build the plugin package.
 bun run validate
 bun run package
 bun run version-guard
@@ -138,6 +148,7 @@ bun run version-guard
 needs an executable ESM artifact produced by its own packager:
 
 ```sh
+# Replace the platform path below with the location of your OrgSDK checkout.
 bun --no-env-file /absolute/path/to/orgsdk-platform/runtime/src/cli.ts package-plugin \
   --directory "$PWD" --output "$PWD/release" --license "$PWD/LICENSE"
 ```
