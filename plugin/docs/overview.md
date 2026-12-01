@@ -17,7 +17,12 @@ mutations, refunds, order edits, customer notifications or arbitrary GraphQL.
 4. Attach provider `shopify` with secret key `secret_accessToken` through OrgSDK.
    Keep token issuance/renewal outside this plugin and replace expired credentials
    through OrgSDK's normal credential settings. Never put secrets in configuration.
-5. Call `testConnection({})`; it verifies the returned canonical shop domain.
+5. In an OrgSDK action, run the connection check. Compare the returned domain with your store.
+
+   ```ts
+   // Check which shop this project is connected to.
+   return await shopify.testConnection({});
+   ```
 
 Shopify's client-credentials grant is for an installed app on stores owned by your
 organization and currently issues tokens with an expiry (24 hours). Other merchant
